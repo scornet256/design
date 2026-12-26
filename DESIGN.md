@@ -228,8 +228,7 @@ A setting is applied where it is, without loading the page again.
 Written in plain, short English, as you would tell a friend.
 
 - **Titles** in sentence case: "Backup and restore".
-- **Buttons** on the sites are lower case and say what they do: "export data", "delete my profile". Never "OK" or
-  "Submit". Apps follow their platform, so "Export data" there.
+- **Buttons** are lower case and say what they do: "export data", "delete my profile". Never "OK" or "Submit".
 - **One word for one thing**, everywhere: the button, the text and the documentation. What users see is not named after
   how it is stored.
 - **Destroying something** asks first. The question names what goes away and also what stays: "The runs in the app on
@@ -258,9 +257,6 @@ All of these are in `@example.html`.
 - **Tag**: a word in a colour, on 14% of that colour.
 - **Graphs**: one line per graph, stacked, with one crosshair through all of them that also moves the dot on the map.
 - **Dialog**: the question, then the buttons on the right, with the way out first.
-
-An app for a phone follows its platform instead (Material 3 with the colours of the phone on Android). It shares the
-voice, the names, the 2 by 2 buttons, and the icon.
 
 ## Do's and Don'ts
 

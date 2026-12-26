@@ -22,11 +22,6 @@ What the rules of [DESIGN.md](../DESIGN.md) look like in real life, and what to 
 From [example.html](../example.html): [bar](parts/bar.png), [buttons](parts/buttons.png), [choices](parts/choices.png),
 [rows](parts/rows.png), [git log](parts/git-log.png), [plus list](parts/plus-list.png), [dialog](parts/dialog.png).
 
-## App
-
-Pacer on Android, which follows Material 3 and not the look of the sites: [start](app/run.png),
-[during a run](app/live.png), [history](app/history.png), [run](app/detail.png).
-
 ## SVG
 
 - [svg/icons/](svg/icons): the line icons of the sites. They take the colour of the text (`currentColor`).

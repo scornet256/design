@@ -1,12 +1,12 @@
 # design
 
-How my sites and apps look, sound and behave, for people and for tools.
+How my sites look, sound and behave, for people and for tools.
 
 | Path | What |
 | --- | --- |
 | `DESIGN.md` | The rules, and the colours, type and sizes as tokens. **Point a tool at this file** |
 | `example.html` | Every part on one page; open it in a browser |
-| `reference/` | Pictures of the real sites and the app, the icons and other SVGs ([index](reference/readme.md)) |
+| `reference/` | Pictures of the real sites, the icons and other SVGs ([index](reference/readme.md)) |
 | `css/style.css` | The same parts as CSS to copy |
 | `css/palettes.css` | The colours, with a few palettes to choose from |
 | `fonts/` | Maven Pro and JetBrains Mono (SIL Open Font License, `fonts/OFL.txt`) |
