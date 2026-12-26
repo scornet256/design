@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: simoncor.net
-description: A tiling Linux desktop as a website. Dark, calm and readable, with real shell commands as decoration.
+description: A tiling Linux desktop as a website. Calm and readable, dark or light, with real shell commands as decoration.
 colors:
   primary: "#5e8ee6"
   secondary: "#70b4ff"
@@ -19,6 +19,23 @@ colors:
   warning: "#f5a97f"
   highlight: "#eed49f"
   error: "#ed8796"
+  light:
+    primary: "#3565c9"
+    secondary: "#1e66f5"
+    border-active: "#3565c9"
+    on-primary: "#e9edf6"
+    background: "#e9edf6"
+    surface: "#ffffff"
+    surface-raised: "#dde2ee"
+    surface-hover: "#b4bccd"
+    text: "#0a0d14"
+    text-soft: "#2c3444"
+    text-muted: "#434d63"
+    text-faint: "#5f6a82"
+    success: "#2f7d1f"
+    warning: "#c2500a"
+    highlight: "#a8640a"
+    error: "#d20f39"
 typography:
   display:
     fontFamily: Maven Pro
@@ -143,7 +160,8 @@ components:
 ## Overview
 
 The look of [simoncor.net](https://simoncor.net) and [pacer.simoncor.net](https://pacer.simoncor.net): a tiling window
-manager (Hyprland with Noctalia) as a website. A bar at the top, and tiles below it on a dark ground.
+manager (Hyprland with Noctalia) as a website. A bar at the top, and tiles below it, dark at first and light for who
+likes that.
 
 It is made by someone who likes the terminal, for people who may never have seen one. So the terminal is decoration and
 humour; everything needed to use the page is in plain words. Without knowing a single command, you must miss nothing.
@@ -155,9 +173,12 @@ This file holds the rules. `css/style.css` has them as CSS to copy, `@example.ht
 
 ## Colors
 
-Always dark. The surfaces go from dark to light: `background` (the page), `surface` (tiles, bar), `surface-raised`
-(buttons, borders) and `surface-hover`. The page ends in a low glow of `primary` and `warning` at the bottom, like a
-horizon.
+Dark is the default, and every page works in light as well. The tokens at the top level are the dark ones (the palette
+`noctalia`), those under `light` have the same names and jobs (`noctalia-light`). Design and check both.
+
+The page is `background`, tiles and the bar are `surface`, buttons and borders `surface-raised`, and `surface-hover` is
+for what is under the mouse. In dark, tiles are lighter than the page; in light they are white on a grey-blue page. The
+page ends in a low glow of `primary` and `warning` at the bottom, like a horizon.
 
 - **primary**: the one thing that is active or most important: the open tab, the main button, the focused tile.
 - **secondary**: links, icons, and hovering something primary.
@@ -166,12 +187,17 @@ horizon.
 - **highlight**: commit hashes and found text.
 - **error**: errors, and buttons that destroy something. Nothing else is red.
 
-Text on a coloured ground is always `on-primary`, never white. Use `text-faint` only for things nobody has to read.
-Colour is never the only signal: there is a word or an icon as well.
+Text on a coloured ground is always `on-primary`: nearly black in dark, nearly white in light. Use `text-faint` only for
+things nobody has to read. Colour is never the only signal: there is a word or an icon as well.
 
-In CSS the names are those of [Catppuccin](https://catppuccin.com) (`--base`, `--surface0`, `--subtext0`), so other
-palettes fit as well. `css/palettes.css` has several; the visitor may pick one, and Noctalia, the one above, is the
-default. So never write a hex value in a component, only variables. The names map like this:
+The visitor picks a palette in the bar, and the site remembers it. There are ten, in `css/palettes.css`:
+
+- **Dark:** noctalia, macchiato, midnight, mocha, nord, tokyonight.
+- **Light:** noctalia-light, dawn, gruvbox, latte.
+
+The two noctalia ones are the reference. The others are themes people know, with their own colours, and some of their
+accents have less contrast. So never write a hex value in a component, only variables. Their names are those of
+[Catppuccin](https://catppuccin.com):
 
 | Token | CSS variable |
 | --- | --- |
@@ -247,6 +273,8 @@ All of these are in `@example.html`.
 - **Prompt**: `guest@bastion:~ $` with a command that fits what is in the tile, and that exists: `git log` for a
   history, `localectl set-locale` for units, `rm -r ~` for deleting a profile. Flags are in `warning`. Screen readers
   skip it, as the title says the same.
+- **Palette**: a button in the bar with three dots in the colours of now, and a panel with every palette in its own
+  colours. It stays open after a choice, to compare. `js/palette.js` does the work.
 - **Bar**: tabs on the left, the place where you are in the middle, tools on the right. Logging out is on the far right.
 - **Button**: normal, primary (at most one per tile) and danger. A button that destroys something stands apart, next to
   the way to save it first: "export data" beside "delete my profile".
@@ -262,9 +290,9 @@ All of these are in `@example.html`.
 
 - Do give every screen a way back to where you came from.
 - Do make everything work with the keyboard, with a 2 px outline in `primary` around what has the focus.
-- Do keep a contrast of at least 4.5 to 1 for text, in every palette.
+- Do keep a contrast of at least 4.5 to 1 for text, in noctalia and in noctalia-light.
 - Do serve everything yourself: no fonts, scripts or trackers from others.
-- Don't draw the buttons of a window (three dots) or other fake desktop parts. The bar and tiles say enough.
+- Don't draw the buttons of a window (red, yellow and green dots) or other fake desktop parts. The bar and tiles say enough.
 - Don't use gradients, glass, large shadows or a second accent to make something look important.
 - Don't use a command that does not exist, or that says something else than the tile.
 - Don't explain in a second sentence what the first already said.

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="noctalia">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d14">
   <title>Design example</title>
   <link rel="stylesheet" href="css/palettes.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/palette.js"></script>
 </head>
 <body>
 <div class="desk">
@@ -13,14 +15,38 @@
   <header class="titlebar">
     <nav class="tabs"><a class="tab" href="#" aria-current="page">parts</a><a class="tab" href="#">about</a></nav>
     <div class="prompt" aria-hidden="true"><span class="p-path">~/design</span></div>
-    <div class="bar-end"><a class="tab" href="DESIGN.md">rules</a></div>
+    <div class="bar-end">
+      <a class="tab" href="DESIGN.md">rules</a>
+      <!-- COMPONENT: palette -->
+      <div class="palette">
+        <button class="palette-toggle" type="button" aria-expanded="false" aria-controls="palette-panel" aria-label="Colour palette"><span class="swatches" aria-hidden="true"><i></i><i></i><i></i></span><span class="palette-name">noctalia</span></button>
+        <div class="palette-panel" id="palette-panel" hidden>
+          <div class="palette-group" role="group" aria-label="dark">
+            <div class="palette-label" aria-hidden="true">dark</div>
+            <button class="palette-option" type="button" data-palette="macchiato" aria-pressed="false"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>macchiato</button>
+            <button class="palette-option" type="button" data-palette="midnight" aria-pressed="false"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>midnight</button>
+            <button class="palette-option" type="button" data-palette="mocha" aria-pressed="false"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>mocha</button>
+            <button class="palette-option" type="button" data-palette="noctalia" aria-pressed="false"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>noctalia</button>
+            <button class="palette-option" type="button" data-palette="nord" aria-pressed="false"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>nord</button>
+            <button class="palette-option" type="button" data-palette="tokyonight" aria-pressed="false"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>tokyonight</button>
+          </div>
+          <div class="palette-group" role="group" aria-label="light">
+            <div class="palette-label" aria-hidden="true">light</div>
+            <button class="palette-option" type="button" data-palette="dawn" aria-pressed="false"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>dawn</button>
+            <button class="palette-option" type="button" data-palette="gruvbox" aria-pressed="false"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>gruvbox</button>
+            <button class="palette-option" type="button" data-palette="latte" aria-pressed="false"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>latte</button>
+            <button class="palette-option" type="button" data-palette="noctalia-light" aria-pressed="false"><span class="palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>noctalia-light</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </header>
   <main class="tiles">
     <!-- COMPONENT: tile -->
     <section class="block wide">
       <div class="prompt" aria-hidden="true"><span class="p-user">guest</span>@<span class="p-host">bastion</span>:<span class="p-path">~/design</span> $ <span class="p-cmd">cat DESIGN.md</span></div>
       <h1 class="show-title">One look for everything</h1>
-      <p>Tiles on a dark ground, a bar at the top, and commands for who likes them. This is <a href="#">a link</a> and this is <code>code</code>.</p>
+      <p>Tiles, a bar at the top, and commands for who likes them. Pick other colours in the bar. This is <a href="#">a link</a> and this is <code>code</code>.</p>
       <p class="muted">Smaller or less important text looks like this.</p>
     </section>
     <!-- COMPONENT: button -->

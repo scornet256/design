@@ -8,12 +8,13 @@ How my sites look, sound and behave, for people and for tools.
 | `example.html` | Every part on one page; open it in a browser |
 | `reference/` | Pictures of the real sites, the icons and other SVGs ([index](reference/readme.md)) |
 | `css/style.css` | The same parts as CSS to copy |
-| `css/palettes.css` | The colours, with a few palettes to choose from |
+| `css/palettes.css` | The colours: six dark and four light palettes |
+| `js/palette.js` | The colour switcher in the bar |
 | `fonts/` | Maven Pro and JetBrains Mono (SIL Open Font License, `fonts/OFL.txt`) |
 
 ## Use it
 
-Copy `css/` and `fonts/` into the project, and add a line like this to its `CLAUDE.md` or `AGENTS.md`:
+Copy `css/`, `js/` and `fonts/` into the project, and add a line like this to its `CLAUDE.md` or `AGENTS.md`:
 
 ```text
 Follow DESIGN.md from https://git.simoncor.net/simon/design for everything people see.
@@ -41,4 +42,4 @@ docker run --rm --network host --shm-size=1g --user "$(id -u):$(id -g)" -e HOME=
   zenika/alpine-chrome:with-puppeteer /work/tools/shoot.js
 ```
 
-`css/` was taken from simoncor.net. When the look changes, change it here first.
+`css/` and `js/` were taken from simoncor.net. When the look changes, change it here first.

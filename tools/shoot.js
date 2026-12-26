@@ -19,7 +19,15 @@ const phone = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, h
     console.log(name, page.url());
   };
 
+  const light = async (on) => {
+    await page.evaluate((name) => localStorage.setItem("palette", name), on ? "noctalia-light" : "noctalia");
+    await page.reload({ waitUntil: "load" });
+  };
+
   await shoot("sites/simoncor-home", site);
+  await light(true);
+  await shoot("sites/simoncor-home-light", site);
+  await light(false);
   await shoot("sites/simoncor-home-phone", site, phone);
   await shoot("sites/simoncor-docs", site + "/docs/");
 
@@ -33,6 +41,9 @@ const phone = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, h
   const run = await page.$$eval('a[href*="/runs/"]:not([href$="/trash"])', (links) => links[0].href);
   // Not as a full page: that resizes, and the graphs and the map are then half drawn.
   await shoot("sites/pacer-run", run, { width: 1440, height: 1420 });
+  await light(true);
+  await shoot("sites/pacer-run-light", run, { width: 1440, height: 1420 });
+  await light(false);
   await shoot("sites/pacer-run-phone", run, phone);
   await shoot("sites/pacer-settings", pacer + "/settings", wide, true);
 
@@ -42,6 +53,15 @@ const phone = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, h
     bar: ".titlebar", buttons: ".block:nth-of-type(2)", choices: ".block:nth-of-type(3)",
     rows: ".block:nth-of-type(4)", "plus-list": ".block:nth-of-type(5)", "git-log": ".block:nth-of-type(6)",
   })) await (await page.$(part)).screenshot({ path: `${out}parts/${name}.png` });
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.screenshot({ path: out + "parts/all-dark.png", fullPage: true });
+  await light(true);
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.screenshot({ path: out + "parts/all-light.png", fullPage: true });
+  await light(false);
+  await page.click(".palette-toggle");
+  await (await page.$(".palette-panel")).screenshot({ path: out + "parts/palette.png" });
+  await page.keyboard.press("Escape");
   await page.evaluate(() => document.getElementById("confirm").showModal());
   await (await page.$("#confirm")).screenshot({ path: out + "parts/dialog.png" });
   await browser.close();

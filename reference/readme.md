@@ -9,18 +9,21 @@ What the rules of [DESIGN.md](../DESIGN.md) look like in real life, and what to 
 | [simoncor-home](sites/simoncor-home.png) | The whole idea: bar, tiles, prompts, the git log, one tile with an active border |
 | [simoncor-home-phone](sites/simoncor-home-phone.png) | One column, a bar with only icons |
 | [simoncor-docs](sites/simoncor-docs.png) | A dense page: a file manager as navigation, code blocks |
+| [simoncor-home-light](sites/simoncor-home-light.png) | The same page in light |
 | [pacer-login](sites/pacer-login.png) | A page with one task: one tile in the middle |
 | [pacer-home](sites/pacer-home.png) | One large number, a bar chart, a git log with thumbnails, the notice bar |
 | [pacer-home-phone](sites/pacer-home-phone.png) | The same on a phone |
 | [pacer-runs](sites/pacer-runs.png) | A long list that still reads as columns |
 | [pacer-run](sites/pacer-run.png) | Numbers 2 by 2, the map, graphs below each other, small tables |
 | [pacer-run-phone](sites/pacer-run-phone.png) | The order of things when there is little room |
+| [pacer-run-light](sites/pacer-run-light.png) | A map and graphs in light |
 | [pacer-settings](sites/pacer-settings.png) | Choices, rows, and a dangerous button beside the way to save first |
 
 ## Parts
 
 From [example.html](../example.html): [bar](parts/bar.png), [buttons](parts/buttons.png), [choices](parts/choices.png),
-[rows](parts/rows.png), [git log](parts/git-log.png), [plus list](parts/plus-list.png), [dialog](parts/dialog.png).
+[rows](parts/rows.png), [git log](parts/git-log.png), [plus list](parts/plus-list.png), [dialog](parts/dialog.png),
+[palette](parts/palette.png). The whole page: [dark](parts/all-dark.png), [light](parts/all-light.png).
 
 ## SVG
 
