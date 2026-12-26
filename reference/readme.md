@@ -28,6 +28,6 @@ From [example.html](../example.html): [bar](parts/bar.png), [buttons](parts/butt
 ## SVG
 
 - [svg/icons/](svg/icons): the line icons of the sites. They take the colour of the text (`currentColor`).
-- [svg/pacer-icon.svg](svg/pacer-icon.svg): how an app icon is made from a line icon.
+- [svg/pacer-icon.svg](svg/pacer-icon.svg): the icon of Pacer, the same for the app and the website.
 - [svg/plus-list.svg](svg/plus-list.svg): the style as a banner for a readme, with the text as shapes so that it needs no
   font.
