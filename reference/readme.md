@@ -1,0 +1,35 @@
+# Reference
+
+What the rules of [DESIGN.md](../DESIGN.md) look like in real life, and what to look for.
+
+## Sites
+
+| Picture | Look at |
+| --- | --- |
+| [simoncor-home](sites/simoncor-home.png) | The whole idea: bar, tiles, prompts, the git log, one tile with an active border |
+| [simoncor-home-phone](sites/simoncor-home-phone.png) | One column, a bar with only icons |
+| [simoncor-docs](sites/simoncor-docs.png) | A dense page: a file manager as navigation, code blocks |
+| [pacer-login](sites/pacer-login.png) | A page with one task: one tile in the middle |
+| [pacer-home](sites/pacer-home.png) | One large number, a bar chart, a git log with thumbnails, the notice bar |
+| [pacer-home-phone](sites/pacer-home-phone.png) | The same on a phone |
+| [pacer-runs](sites/pacer-runs.png) | A long list that still reads as columns |
+| [pacer-run](sites/pacer-run.png) | Numbers 2 by 2, the map, graphs below each other, small tables |
+| [pacer-run-phone](sites/pacer-run-phone.png) | The order of things when there is little room |
+| [pacer-settings](sites/pacer-settings.png) | Choices, rows, and a dangerous button beside the way to save first |
+
+## Parts
+
+From [example.html](../example.html): [bar](parts/bar.png), [buttons](parts/buttons.png), [choices](parts/choices.png),
+[rows](parts/rows.png), [git log](parts/git-log.png), [plus list](parts/plus-list.png), [dialog](parts/dialog.png).
+
+## App
+
+Pacer on Android, which follows Material 3 and not the look of the sites: [start](app/run.png),
+[during a run](app/live.png), [history](app/history.png), [run](app/detail.png).
+
+## SVG
+
+- [svg/icons/](svg/icons): the line icons of the sites. They take the colour of the text (`currentColor`).
+- [svg/pacer-icon.svg](svg/pacer-icon.svg): how an app icon is made from a line icon.
+- [svg/plus-list.svg](svg/plus-list.svg): the style as a banner for a readme, with the text as shapes so that it needs no
+  font.

@@ -150,7 +150,8 @@ humour; everything needed to use the page is in plain words. Without knowing a s
 
 Calm, technical, friendly. Dense enough to be useful, never crowded.
 
-This file holds the rules. `css/style.css` has them as CSS to copy, and `@example.html` shows every part.
+This file holds the rules. `css/style.css` has them as CSS to copy, `@example.html` shows every part, and
+`@reference/readme.md` lists pictures of the real sites and the icons. Where a picture and a rule differ, the rule wins.
 
 ## Colors
 
@@ -212,7 +213,8 @@ a larger shadow.
 ## Shapes
 
 `lg` for tiles, the bar and menus; `md` for buttons, fields and rows; `sm` for tags. Circles only for dots and
-swatches. Icons are line icons of one set, 17 px, or 22 px in a list, in the colour of the text or in `secondary`.
+swatches. Icons are line icons of one set (`reference/svg/icons/`, on a grid of 24 with a line of 1.8). They are 17 px,
+or 22 px in a list, in the colour of the text or in `secondary`.
 
 ## Motion
 

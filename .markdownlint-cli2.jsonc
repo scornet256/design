@@ -1,7 +1,8 @@
 {
   "globs": [
     "readme.md",
-    "DESIGN.md"
+    "DESIGN.md",
+    "reference/*.md"
   ],
   "config": {
     "MD013": {
