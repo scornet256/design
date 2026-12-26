@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design example</title>
+  <link rel="stylesheet" href="css/palettes.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="desk">
+  <!-- COMPONENT: bar -->
+  <header class="titlebar">
+    <nav class="tabs"><a class="tab" href="#" aria-current="page">parts</a><a class="tab" href="#">about</a></nav>
+    <div class="prompt" aria-hidden="true"><span class="p-path">~/design</span></div>
+    <div class="bar-end"><a class="tab" href="DESIGN.md">rules</a></div>
+  </header>
+  <main class="tiles">
+    <!-- COMPONENT: tile -->
+    <section class="block wide">
+      <div class="prompt" aria-hidden="true"><span class="p-user">guest</span>@<span class="p-host">bastion</span>:<span class="p-path">~/design</span> $ <span class="p-cmd">cat DESIGN.md</span></div>
+      <h1 class="show-title">One look for everything</h1>
+      <p>Tiles on a dark ground, a bar at the top, and commands for who likes them. This is <a href="#">a link</a> and this is <code>code</code>.</p>
+      <p class="muted">Smaller or less important text looks like this.</p>
+    </section>
+    <!-- COMPONENT: button -->
+    <section class="block">
+      <div class="prompt" aria-hidden="true"><span class="p-user">guest</span>@<span class="p-host">bastion</span>:<span class="p-path">~/design</span> $ <span class="p-cmd">rm <span class="flag">-i</span> old.txt</span></div>
+      <h2 class="show-title">Buttons</h2>
+      <div class="buttons">
+        <button class="button is-primary">pair a phone</button>
+        <button class="button">export data</button>
+        <button class="button" disabled>import data</button>
+        <button class="button is-danger" id="delete">delete my profile</button>
+      </div>
+      <p><input class="field" aria-label="Name" placeholder="A name for this run"></p>
+      <p class="error">The file did not arrive whole. Send it again.</p>
+    </section>
+    <!-- COMPONENT: choice -->
+    <section class="block">
+      <div class="prompt" aria-hidden="true"><span class="p-user">guest</span>@<span class="p-host">bastion</span>:<span class="p-path">~/design</span> $ <span class="p-cmd">localectl set-locale</span></div>
+      <h2 class="show-title">Choices</h2>
+      <form class="choices">
+        <fieldset><legend>Distance</legend><div class="choice"><label><input type="radio" name="a" checked><span>metric</span></label><label><input type="radio" name="a"><span>imperial</span></label></div></fieldset>
+        <fieldset><legend>Clock</legend><div class="choice"><label><input type="radio" name="b" checked><span>24 hours</span></label><label><input type="radio" name="b"><span>12 hours</span></label></div></fieldset>
+        <fieldset><legend>Show</legend><div class="choice"><label><input type="radio" name="c" checked><span>pace</span></label><label><input type="radio" name="c"><span>speed</span></label></div></fieldset>
+        <fieldset><legend>Temperature</legend><div class="choice"><label><input type="radio" name="d" checked><span>°C</span></label><label><input type="radio" name="d"><span>°F</span></label></div></fieldset>
+      </form>
+    </section>
+    <!-- COMPONENT: things -->
+    <section class="block">
+      <div class="prompt" aria-hidden="true"><span class="p-user">guest</span>@<span class="p-host">bastion</span>:<span class="p-path">~/design</span> $ <span class="p-cmd">users</span></div>
+      <h2 class="show-title">Rows</h2>
+      <ul class="things">
+        <li><div><strong>Firefox on Linux</strong> <span class="ref ref-live">this one</span><small>last seen just now</small></div><button class="button">log out</button></li>
+        <li><div><strong>Chrome on Android</strong><small>last seen yesterday</small></div><button class="button">log out</button></li>
+      </ul>
+    </section>
+    <!-- COMPONENT: plus -->
+    <section class="block">
+      <div class="prompt" aria-hidden="true"><span class="p-user">guest</span>@<span class="p-host">bastion</span>:<span class="p-path">~/design</span> $ <span class="p-cmd">git diff <span class="flag">--stat</span></span></div>
+      <h2 class="show-title">Plus list</h2>
+      <ul class="plus"><li>What is new</li><li>What is good</li><li>Who deserves thanks</li></ul>
+    </section>
+    <!-- COMPONENT: gitlog -->
+    <section class="block wide">
+      <div class="prompt" aria-hidden="true"><span class="p-user">guest</span>@<span class="p-host">bastion</span>:<span class="p-path">~/design</span> $ <span class="p-cmd">git log <span class="flag">--graph</span></span></div>
+      <h2 class="show-title">History</h2>
+      <ol class="gitlog">
+        <li class="commit" style="--c: var(--green)"><div class="commit-head"><span class="hash">4f1c2ab</span><span class="ref ref-live">newest</span><time>26 December, 18:30</time></div><div class="subject">Along the canal</div></li>
+        <li class="commit" style="--c: var(--blue)"><div class="commit-head"><span class="hash">9d03e7f</span><span class="ref ref-notice">demo</span><time>24 December, 09:15</time></div><div class="subject">Through the park</div></li>
+        <li class="commit" style="--c: var(--mauve)"><div class="commit-head"><span class="hash">71ab90c</span><time>21 December, 17:05</time></div><div class="subject">First one</div></li>
+      </ol>
+    </section>
+  </main>
+</div>
+<!-- COMPONENT: confirm -->
+<dialog class="confirm" id="confirm">
+  <p>Delete your profile and all 25 runs on this server? This cannot be undone. The runs in the app on your phone stay.</p>
+  <form class="buttons" method="dialog"><button class="button">keep it</button><button class="button is-danger">delete my profile</button></form>
+</dialog>
+<script>document.getElementById("delete").onclick = () => document.getElementById("confirm").showModal();</script>
+</body>
+</html>

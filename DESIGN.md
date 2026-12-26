@@ -1,0 +1,273 @@
+---
+version: alpha
+name: simoncor.net
+description: A tiling Linux desktop as a website. Dark, calm and readable, with real shell commands as decoration.
+colors:
+  primary: "#5e8ee6"
+  secondary: "#70b4ff"
+  border-active: "#7aa2f7"
+  on-primary: "#0a0d14"
+  background: "#0a0d14"
+  surface: "#141925"
+  surface-raised: "#2c3444"
+  surface-hover: "#3d4760"
+  text: "#ffffff"
+  text-soft: "#c8d0e0"
+  text-muted: "#aeb8cc"
+  text-faint: "#8491ab"
+  success: "#a6da95"
+  warning: "#f5a97f"
+  highlight: "#eed49f"
+  error: "#ed8796"
+typography:
+  display:
+    fontFamily: Maven Pro
+    fontSize: 46px
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: -0.02em
+  subject:
+    fontFamily: Maven Pro
+    fontSize: 19px
+    fontWeight: 700
+    lineHeight: 1.35
+  body:
+    fontFamily: Maven Pro
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: Maven Pro
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.6
+  small:
+    fontFamily: Maven Pro
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.6
+  code:
+    fontFamily: JetBrains Mono
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.6
+rounded:
+  sm: 4px
+  md: 6px
+  lg: 8px
+  full: 9999px
+spacing:
+  xs: 4px
+  sm: 8px
+  md: 12px
+  gap: 16px
+  lg: 24px
+  gap-mobile: 10px
+motion:
+  state-change:
+    duration: 150ms
+    delay: 0ms
+    timingFunction: ease
+  surface-enter:
+    duration: 180ms
+    delay: 0ms
+    timingFunction: ease-out
+components:
+  block:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  bar:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text-soft}"
+    typography: "{typography.label}"
+    rounded: "{rounded.lg}"
+    height: 52px
+  tab-active:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.lg}"
+    height: 36px
+  button:
+    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.md}"
+    padding: 16px
+    height: 38px
+  button-hover:
+    backgroundColor: "{colors.surface-hover}"
+    textColor: "{colors.text}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.md}"
+    height: 38px
+  button-primary-hover:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.on-primary}"
+  button-danger:
+    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.error}"
+    rounded: "{rounded.md}"
+    height: 38px
+  button-danger-hover:
+    backgroundColor: "{colors.error}"
+    textColor: "{colors.on-primary}"
+  choice:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text-soft}"
+    rounded: "{rounded.lg}"
+    padding: 4px
+  field:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.md}"
+    height: 46px
+  prompt:
+    textColor: "{colors.text-muted}"
+    typography: "{typography.code}"
+  hash:
+    textColor: "{colors.highlight}"
+    typography: "{typography.code}"
+  tag-live:
+    textColor: "{colors.success}"
+    rounded: "{rounded.sm}"
+  tag-notice:
+    textColor: "{colors.warning}"
+    rounded: "{rounded.sm}"
+---
+
+# Design
+
+## Overview
+
+The look of [simoncor.net](https://simoncor.net) and [pacer.simoncor.net](https://pacer.simoncor.net): a tiling window
+manager (Hyprland with Noctalia) as a website. A bar at the top, and tiles below it on a dark ground.
+
+It is made by someone who likes the terminal, for people who may never have seen one. So the terminal is decoration and
+humour; everything needed to use the page is in plain words. Without knowing a single command, you must miss nothing.
+
+Calm, technical, friendly. Dense enough to be useful, never crowded.
+
+This file holds the rules. `css/style.css` has them as CSS to copy, and `@example.html` shows every part.
+
+## Colors
+
+Always dark. The surfaces go from dark to light: `background` (the page), `surface` (tiles, bar), `surface-raised`
+(buttons, borders) and `surface-hover`. The page ends in a low glow of `primary` and `warning` at the bottom, like a
+horizon.
+
+- **primary**: the one thing that is active or most important: the open tab, the main button, the focused tile.
+- **secondary**: links, icons, and hovering something primary.
+- **success**: it works, it is live, it is new.
+- **warning**: a notice, a demo, the flags of a command.
+- **highlight**: commit hashes and found text.
+- **error**: errors, and buttons that destroy something. Nothing else is red.
+
+Text on a coloured ground is always `on-primary`, never white. Use `text-faint` only for things nobody has to read.
+Colour is never the only signal: there is a word or an icon as well.
+
+In CSS the names are those of [Catppuccin](https://catppuccin.com) (`--base`, `--surface0`, `--subtext0`), so other
+palettes fit as well. `css/palettes.css` has several; the visitor may pick one, and Noctalia, the one above, is the
+default. So never write a hex value in a component, only variables. The names map like this:
+
+| Token | CSS variable |
+| --- | --- |
+| `background`, `on-primary` | `--crust` |
+| `surface` | `--base` |
+| `surface-raised`, `surface-hover` | `--surface0`, `--surface1` |
+| `text`, `text-soft`, `text-muted`, `text-faint` | `--text`, `--subtext1`, `--subtext0`, `--overlay1` |
+| `primary`, `secondary`, `border-active` | `--primary`, `--secondary`, `--border-active` |
+| `success`, `warning`, `highlight`, `error` | `--green`, `--peach`, `--yellow`, `--red` |
+
+## Typography
+
+Two typefaces, served by the site itself (`fonts/`), never from a font service.
+
+- **Maven Pro** for everything people read.
+- **JetBrains Mono** only for what is really from a terminal: prompts, commands, code, hashes, columns that line up.
+
+Titles are large and bold, 30 to 46 px depending on the screen. Body text is 16 px and at most 78 characters wide.
+Nothing people have to read is smaller than 13 px. Numbers that change or stand below each other use
+`font-variant-numeric: tabular-nums`.
+
+## Layout
+
+At most 1440 px wide, in the middle. `gap` is the only distance between tiles, and between the tiles and the edge.
+
+- The bar stays at the top while scrolling. Its middle is really in the middle of the page.
+- A page has one or more tiles. On a wide screen a main tile can have a narrower column beside it.
+- Below 1000 px everything is one column. Below 760 px the bar has icons only and `gap` becomes `gap-mobile`.
+- Four equal things stand 2 by 2, not 3 and 1.
+- Keep the space of the scrollbar free, so that pages do not jump.
+- A date and its time stay on one line, also on a phone. Other things move down first.
+
+## Elevation & Depth
+
+Flat. A tile has a 2 px border and a faint, small shadow. The tile under the mouse, or with the keyboard focus, gets
+`border-active`, and only one tile has it, like the active window. Only what floats above the page (menus, dialogs) has
+a larger shadow.
+
+## Shapes
+
+`lg` for tiles, the bar and menus; `md` for buttons, fields and rows; `sm` for tags. Circles only for dots and
+swatches. Icons are line icons of one set, 17 px, or 22 px in a list, in the colour of the text or in `secondary`.
+
+## Motion
+
+Short, and only as an answer to something. Colours change in 150 ms, a tile fades in within 180 ms. Nothing loops,
+except the cursor of the prompt. With `prefers-reduced-motion` nothing moves.
+
+A setting is applied where it is, without loading the page again.
+
+## Voice
+
+Written in plain, short English, as you would tell a friend.
+
+- **Titles** in sentence case: "Backup and restore".
+- **Buttons** on the sites are lower case and say what they do: "export data", "delete my profile". Never "OK" or
+  "Submit". Apps follow their platform, so "Export data" there.
+- **One word for one thing**, everywhere: the button, the text and the documentation. What users see is not named after
+  how it is stored.
+- **Destroying something** asks first. The question names what goes away and also what stays: "The runs in the app on
+  your phone stay."
+- **Errors** say what happened and what to do now, without codes and without blame.
+- **Empty places** say what will be there, and how to get it there.
+- **Numbers** that are shown twice are equal. Units, clock and date order follow the choice of the visitor.
+- **Humour** lives in the commands, never in errors or warnings.
+
+## Components
+
+All of these are in `@example.html`.
+
+- **Tile** (`block`): starts with a prompt, then a title with a line below it, then the content. Every tile with a title
+  on the same page has that line, or none has.
+- **Prompt**: `guest@bastion:~ $` with a command that fits what is in the tile, and that exists: `git log` for a
+  history, `localectl set-locale` for units, `rm -r ~` for deleting a profile. Flags are in `warning`. Screen readers
+  skip it, as the title says the same.
+- **Bar**: tabs on the left, the place where you are in the middle, tools on the right. Logging out is on the far right.
+- **Button**: normal, primary (at most one per tile) and danger. A button that destroys something stands apart, next to
+  the way to save it first: "export data" beside "delete my profile".
+- **Choice**: two to four options in one strip instead of a menu, when there is room.
+- **Things**: a list of rows with an icon, a name, a small line and a button on the right, with a line between the rows.
+- **Git log**: things that happened over time, as commits on a rail, with a hash, tags and a subject.
+- **Plus list**: what is good or new, as a list with a green `+` like in a diff.
+- **Tag**: a word in a colour, on 14% of that colour.
+- **Graphs**: one line per graph, stacked, with one crosshair through all of them that also moves the dot on the map.
+- **Dialog**: the question, then the buttons on the right, with the way out first.
+
+An app for a phone follows its platform instead (Material 3 with the colours of the phone on Android). It shares the
+voice, the names, the 2 by 2 buttons, and the icon.
+
+## Do's and Don'ts
+
+- Do give every screen a way back to where you came from.
+- Do make everything work with the keyboard, with a 2 px outline in `primary` around what has the focus.
+- Do keep a contrast of at least 4.5 to 1 for text, in every palette.
+- Do serve everything yourself: no fonts, scripts or trackers from others.
+- Don't draw the buttons of a window (three dots) or other fake desktop parts. The bar and tiles say enough.
+- Don't use gradients, glass, large shadows or a second accent to make something look important.
+- Don't use a command that does not exist, or that says something else than the tile.
+- Don't explain in a second sentence what the first already said.
+- Don't use emoji as icons. A flag for a country is fine.
