@@ -1,6 +1,9 @@
 # design
 
-How my sites look, sound and behave, for people and for tools.
+How my sites and apps look, sound and behave, for people and for tools.
+
+Development happens at [git.simoncor.net/simon/design](https://git.simoncor.net/simon/design). The
+[repository on GitHub](https://github.com/scornet256/design) is a mirror of it.
 
 | Path | What |
 | --- | --- |
@@ -43,3 +46,19 @@ docker run --rm --network host --shm-size=1g --user "$(id -u):$(id -g)" -e HOME=
 ```
 
 `css/` and `js/` were taken from simoncor.net. When the look changes, change it here first.
+
+## Licence
+
+Use it, change it and share it, also in something you sell, as long as you say where it came from.
+
+| What | Licence |
+| --- | --- |
+| `css/`, `js/`, `tools/`, `example.html`, `reference/svg/` | [MIT](LICENSE) |
+| `DESIGN.md`, the readmes and the pictures in `reference/` | [CC BY 4.0](LICENSE-CC-BY-4.0): name Simon Cornet, with a link to this repository |
+| `fonts/` | [SIL Open Font License](fonts/OFL.txt), of their own makers |
+
+The maps in the pictures are made with data of [OpenStreetMap](https://www.openstreetmap.org/copyright). Some palettes
+are the work of others: [Catppuccin](https://catppuccin.com) (latte, macchiato, mocha),
+[Gruvbox](https://github.com/morhetz/gruvbox), [Nord](https://www.nordtheme.com),
+[Rosé Pine](https://rosepinetheme.com) (dawn) and [Tokyo Night](https://github.com/folke/tokyonight.nvim). The noctalia
+ones follow [Noctalia](https://github.com/noctalia-dev/noctalia-shell).
