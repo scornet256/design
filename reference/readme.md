@@ -23,7 +23,7 @@ What the rules of [DESIGN.md](../DESIGN.md) look like in real life, and what to 
 
 | Picture | Look at |
 | --- | --- |
-| [history](app/history.png) | One tall tile for a long list, the floating bar at the bottom |
+| [runs](app/runs.png) | One tall tile for a long list, the floating bar at the bottom |
 | [run](app/run.png) | The map as a tile, numbers 2 by 2 without boxes of their own |
 | [live](app/live.png) | A screen to read while running: one large number, no commands |
 | [settings-light](app/settings-light.png) | Tiles and choices in light |

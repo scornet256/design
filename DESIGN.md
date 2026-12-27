@@ -253,7 +253,9 @@ A setting is applied where it is, without loading the page again.
 
 Written in plain, short English, as you would tell a friend.
 
-- **Titles** in sentence case: "Backup and restore".
+- **Titles**, names of settings and whole sentences start with a capital: "Backup and restore", "Clock".
+- **Tabs, choices, labels of numbers and statuses** are lower case: "runs", "24 hours", "average pace", "up to date".
+- **The app and the website** use the same word, with the same capitals. What is "runs" on one is "runs" on the other.
 - **Buttons** are lower case and say what they do: "export data", "delete my profile". Never "OK" or "Submit".
 - **One word for one thing**, everywhere: the button, the text and the documentation. What users see is not named after
   how it is stored.
@@ -291,6 +293,7 @@ All of these are in `@example.html`.
 An app on a phone has the same colours, type, tiles, icons and voice, and keeps what people expect of their phone.
 
 - The bar floats at the bottom, within reach of a thumb. Only the open tab has its name.
+- A tap on a tile gives it the active border, as a click does on the website. Scrolling does not.
 - Switches, dialogs, sheets and the back gesture are those of the system, in our colours.
 - Everything to press is at least 44 px high. Choices take the whole width of the tile.
 - A screen that is used while moving has no commands and no small text: one large number in the middle.
