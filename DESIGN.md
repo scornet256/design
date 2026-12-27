@@ -271,7 +271,7 @@ Written in plain, short English, as you would tell a friend.
 All of these are in `@example.html`.
 
 - **Tile** (`block`): starts with a prompt, then a title with a line below it, then the content. Every tile with a title
-  on the same page has that line, or none has.
+  on the same page has that line, or none has. In an app the prompt goes, see *Apps*.
 - **Prompt**: `guest@bastion:~ $` with a command that fits what is in the tile, and that exists: `git log` for a
   history, `localectl set-locale` for units, `rm -r ~` for deleting a profile. Flags are in `warning`. Screen readers
   skip it, as the title says the same.
@@ -290,16 +290,83 @@ All of these are in `@example.html`.
 
 ## Apps
 
-An app on a phone has the same colours, type, tiles, icons and voice, and keeps what people expect of their phone.
+An app on a phone is the same desktop on a small screen: the same colours, type, tiles, icons and voice. Where a rule
+here differs from one above, this one wins. The pictures are in `reference/app/`.
 
-- The bar floats at the bottom, within reach of a thumb. Only the open tab has its name.
-- A tap on a tile gives it the active border, as a click does on the website. Scrolling does not.
-- Switches, dialogs, sheets and the back gesture are those of the system, in our colours.
-- Everything to press is at least 44 px high. Choices take the whole width of the tile.
-- A screen that is used while moving has no commands and no small text: one large number in the middle.
-- Maven Pro has no digits of equal width, so `tabular-nums` does nothing. Give each digit of a running clock the same
-  room.
-- The colours are ours, not those of the wallpaper.
+### The phone comes first
+
+- Switches, dialogs, sheets, the keyboard and the back gesture are those of the system, in our colours and shapes.
+- Dark, light or as the system has it: noctalia and noctalia-light, without the other palettes. Never the colours of the
+  wallpaper.
+- Text grows with the text size of the phone, so nothing that holds text has a fixed height.
+- Draw behind the status bar and the navigation bar, but let no text or button end up below them.
+
+### Colours in Material
+
+An Android app sets the tokens once, in its theme, and uses only the names of Material after that.
+
+| Token | Material 3 |
+| --- | --- |
+| `background` | `background`, `surface`, `surfaceContainerLowest` |
+| `surface` | `surfaceContainerLow`, `surfaceContainer`, `surfaceContainerHigh` |
+| `surface-raised` | `surfaceContainerHighest`, `surfaceVariant`, `secondaryContainer`, `outlineVariant` |
+| `text`, `text-muted`, `text-faint` | `onSurface`, `onSurfaceVariant`, `outline` |
+| `primary`, `secondary`, `success`, `error` | `primary`, `secondary`, `tertiary`, `error` |
+| `warning`, `highlight`, `border-active` | no match: an own set beside the theme |
+
+### Sizes
+
+- One column. A tile takes the whole width, with `gap-mobile` around it and 16 dp inside; its parts are 12 dp apart.
+- Corners are 8 dp for tiles, bar, dialogs and strips, 6 dp for buttons, 4 dp for tags. The border of a tile is 2 dp.
+- Everything to press is at least 44 dp high; the main button of a screen is 56 dp and as wide as it can be.
+- A choice takes the whole width of the tile, with options of equal width. Two buttons that belong together share a row.
+- Leave room at the end of a page, so that the bar never covers the last line.
+- A long list stays one tile, however far it scrolls.
+
+### Bar
+
+- The bar floats at the bottom, within reach of a thumb, and stays there while scrolling.
+- Three to five tabs, each an icon. Only the open tab has its name beside it, on `primary`.
+- What belongs to one moment, such as buttons for selected rows, lies over the page. It never moves what is below it.
+
+### Commands
+
+- At most one prompt on a screen, at the very top: `ls -l --group-by=month` above the runs, `git show` above one run.
+- The other tiles have only their title, and a page of settings has no prompt at all. On a wide page it is decoration;
+  in one narrow column it is clutter.
+- A screen that is used while moving has none.
+
+### Touch
+
+- A tap on a tile gives it `border-active`, as a click does on the website. Scrolling does not, and what is inside the
+  tile still gets the tap.
+- There is no hover, so nothing may only show up on hover. A press shows the ripple of the system.
+- Long press selects a row. What a swipe does can also be done another way, such as by selecting the row first.
+- What cannot be undone while moving, such as stopping a run, is held down instead of tapped, and the button says so.
+
+### While moving
+
+- One large number in the middle, readable at arm's length and in the sun. At most a few smaller ones below it.
+- No small text, no tiles to scroll through, and no choices.
+- Each phase has a colour and a word: never the colour alone.
+
+### Numbers
+
+Maven Pro has no digits of equal width, so `tabular-nums` does nothing. Give each digit of a running clock the room of
+the widest one, and let a screen reader read the whole number.
+
+### Notifications and widgets
+
+They belong to the system: use its templates, with our icon, `primary` and our words. The number that matters comes
+first.
+
+### One product
+
+- The app and its website have the same names for tabs, titles, settings and buttons, with the same capitals, and show
+  the same numbers for the same run.
+- The icon of the app is the favicon of the website.
+- Permission is asked at the moment it is needed, after a sentence that says what for. The app works without it where it
+  can.
 
 ## Do's and Don'ts
 
