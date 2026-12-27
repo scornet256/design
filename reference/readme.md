@@ -19,6 +19,15 @@ What the rules of [DESIGN.md](../DESIGN.md) look like in real life, and what to 
 | [pacer-run-light](sites/pacer-run-light.png) | A map and graphs in light |
 | [pacer-settings](sites/pacer-settings.png) | Choices, rows, and a dangerous button beside the way to save first |
 
+## App
+
+| Picture | Look at |
+| --- | --- |
+| [history](app/history.png) | One tall tile for a long list, the floating bar at the bottom |
+| [run](app/run.png) | The map as a tile, numbers 2 by 2 without boxes of their own |
+| [live](app/live.png) | A screen to read while running: one large number, no commands |
+| [settings-light](app/settings-light.png) | Tiles and choices in light |
+
 ## Parts
 
 From [example.html](../example.html): [bar](parts/bar.png), [buttons](parts/buttons.png), [choices](parts/choices.png),

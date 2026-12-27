@@ -159,9 +159,9 @@ components:
 
 ## Overview
 
-The look of [simoncor.net](https://simoncor.net) and [pacer.simoncor.net](https://pacer.simoncor.net): a tiling window
-manager (Hyprland with Noctalia) as a website. A bar at the top, and tiles below it, dark at first and light for who
-likes that.
+The look of [simoncor.net](https://simoncor.net), [pacer.simoncor.net](https://pacer.simoncor.net) and the Pacer app: a
+tiling window manager (Hyprland with Noctalia) as a website. A bar at the top, and tiles below it, dark at first and
+light for who likes that.
 
 It is made by someone who likes the terminal, for people who may never have seen one. So the terminal is decoration and
 humour; everything needed to use the page is in plain words. Without knowing a single command, you must miss nothing.
@@ -285,6 +285,18 @@ All of these are in `@example.html`.
 - **Tag**: a word in a colour, on 14% of that colour.
 - **Graphs**: one line per graph, stacked, with one crosshair through all of them that also moves the dot on the map.
 - **Dialog**: the question, then the buttons on the right, with the way out first.
+
+## Apps
+
+An app on a phone has the same colours, type, tiles, icons and voice, and keeps what people expect of their phone.
+
+- The bar floats at the bottom, within reach of a thumb. Only the open tab has its name.
+- Switches, dialogs, sheets and the back gesture are those of the system, in our colours.
+- Everything to press is at least 44 px high. Choices take the whole width of the tile.
+- A screen that is used while moving has no commands and no small text: one large number in the middle.
+- Maven Pro has no digits of equal width, so `tabular-nums` does nothing. Give each digit of a running clock the same
+  room.
+- The colours are ours, not those of the wallpaper.
 
 ## Do's and Don'ts
 
