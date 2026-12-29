@@ -147,6 +147,11 @@ components:
   hash:
     textColor: "{colors.highlight}"
     typography: "{typography.code}"
+  help:
+    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.text-soft}"
+    rounded: "{rounded.full}"
+    size: 18px
   tag-live:
     textColor: "{colors.success}"
     rounded: "{rounded.sm}"
@@ -285,6 +290,10 @@ All of these are in `@example.html`.
 - **Git log**: things that happened over time, as commits on a rail, with a hash, tags and a subject.
 - **Plus list**: what is good or new, as a list with a green `+` like in a diff.
 - **Tag**: a word in a colour, on 14% of that colour.
+- **Help**: a small round "?" right after a title, for what you need to read once, such as what the colours of dots
+  mean. It opens below the "?" on hover, on a tap and with the keyboard, and stays open while the mouse is on it.
+  Without it the page still makes sense: what everybody needs, warnings and errors are never in there. At most one per
+  tile, with a few short lines and no title of its own. A legend goes here, not below a graph or on a map.
 - **Graphs**: one line per graph, stacked, with one crosshair through all of them that also moves the dot on the map.
 - **Dialog**: the question, then the buttons on the right, with the way out first.
 

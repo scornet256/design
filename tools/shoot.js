@@ -53,6 +53,9 @@ const phone = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, h
     bar: ".titlebar", buttons: ".block:nth-of-type(2)", choices: ".block:nth-of-type(3)",
     rows: ".block:nth-of-type(4)", "plus-list": ".block:nth-of-type(5)", "git-log": ".block:nth-of-type(6)",
   })) await (await page.$(part)).screenshot({ path: `${out}parts/${name}.png` });
+  await page.hover(".help button");
+  await (await page.$(".block:nth-of-type(6)")).screenshot({ path: out + "parts/help.png" });
+  await page.mouse.move(0, 0);
   await page.evaluate(() => scrollTo(0, 0));
   await page.screenshot({ path: out + "parts/all-dark.png", fullPage: true });
   await light(true);

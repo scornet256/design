@@ -91,7 +91,8 @@
     <!-- COMPONENT: gitlog -->
     <section class="block wide">
       <div class="prompt" aria-hidden="true"><span class="p-user">guest</span>@<span class="p-host">bastion</span>:<span class="p-path">~/design</span> $ <span class="p-cmd">git log <span class="flag">--graph</span></span></div>
-      <h2 class="show-title">History</h2>
+      <!-- COMPONENT: help -->
+      <div class="show-title titled"><h2>History</h2><span class="help"><button type="button" aria-label="What the colours mean" aria-describedby="help-history">?</button><span class="help-text" id="help-history"><span><span class="key" style="--c: var(--green)">newest</span><span class="key" style="--c: var(--blue)">demo</span><span class="key" style="--c: var(--mauve)">older</span></span></span></span></div>
       <ol class="gitlog">
         <li class="commit" style="--c: var(--green)"><div class="commit-head"><span class="hash">4f1c2ab</span><span class="ref ref-live">newest</span><time>26 December, 18:30</time></div><div class="subject">Along the canal</div></li>
         <li class="commit" style="--c: var(--blue)"><div class="commit-head"><span class="hash">9d03e7f</span><span class="ref ref-notice">demo</span><time>24 December, 09:15</time></div><div class="subject">Through the park</div></li>

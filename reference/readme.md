@@ -31,8 +31,9 @@ What the rules of [DESIGN.md](../DESIGN.md) look like in real life, and what to 
 ## Parts
 
 From [example.html](../example.html): [bar](parts/bar.png), [buttons](parts/buttons.png), [choices](parts/choices.png),
-[rows](parts/rows.png), [git log](parts/git-log.png), [plus list](parts/plus-list.png), [dialog](parts/dialog.png),
-[palette](parts/palette.png). The whole page: [dark](parts/all-dark.png), [light](parts/all-light.png).
+[rows](parts/rows.png), [git log](parts/git-log.png), [help](parts/help.png), [plus list](parts/plus-list.png),
+[dialog](parts/dialog.png), [palette](parts/palette.png). The whole page: [dark](parts/all-dark.png),
+[light](parts/all-light.png).
 
 ## SVG
 
