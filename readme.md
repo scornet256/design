@@ -2,6 +2,10 @@
 
 How my sites and apps look, sound and behave, for people and for tools.
 
+![A dark page made of tiles, with a bar at the top, buttons, choices, rows and a history](reference/parts/all-dark.png)
+
+Every part on one page, with made-up content. It also comes [in light](reference/parts/all-light.png).
+
 Development happens at [git.simoncor.net/simon/design](https://git.simoncor.net/simon/design). The
 [repository on GitHub](https://github.com/scornet256/design) is a mirror of it.
 

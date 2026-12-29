@@ -56,12 +56,16 @@ const phone = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, h
   await page.hover(".help button");
   await (await page.$(".block:nth-of-type(6)")).screenshot({ path: out + "parts/help.png" });
   await page.mouse.move(0, 0);
-  await page.evaluate(() => scrollTo(0, 0));
-  await page.screenshot({ path: out + "parts/all-dark.png", fullPage: true });
+  const noGutter = () => page.evaluate(() => { document.documentElement.style.scrollbarGutter = "auto"; });
+  // As high as the page, not as a full page: that repeats the glow of the background halfway.
+  await page.setViewport({ width: 1440, height: await page.evaluate(() => document.querySelector(".desk").offsetHeight) });
+  await noGutter();
+  await page.screenshot({ path: out + "parts/all-dark.png" });
   await light(true);
-  await page.evaluate(() => scrollTo(0, 0));
-  await page.screenshot({ path: out + "parts/all-light.png", fullPage: true });
+  await noGutter();
+  await page.screenshot({ path: out + "parts/all-light.png" });
   await light(false);
+  await page.setViewport(wide);
   await page.click(".palette-toggle");
   await (await page.$(".palette-panel")).screenshot({ path: out + "parts/palette.png" });
   await page.keyboard.press("Escape");
