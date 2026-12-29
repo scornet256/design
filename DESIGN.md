@@ -20,9 +20,9 @@ colors:
   highlight: "#eed49f"
   error: "#ed8796"
   light:
-    primary: "#3565c9"
-    secondary: "#1e66f5"
-    border-active: "#3565c9"
+    primary: "#3564c7"
+    secondary: "#0b58f3"
+    border-active: "#3564c7"
     on-primary: "#e9edf6"
     background: "#e9edf6"
     surface: "#ffffff"
@@ -32,10 +32,10 @@ colors:
     text-soft: "#2c3444"
     text-muted: "#434d63"
     text-faint: "#5f6a82"
-    success: "#2f7d1f"
-    warning: "#c2500a"
-    highlight: "#a8640a"
-    error: "#d20f39"
+    success: "#2d771e"
+    warning: "#af4809"
+    highlight: "#975a09"
+    error: "#c50e36"
 typography:
   display:
     fontFamily: Maven Pro
@@ -206,8 +206,14 @@ page ends in a low glow of `primary` and `warning` at the bottom, like a horizon
 - **highlight**: commit hashes and found text.
 - **error**: errors, buttons that destroy something, and the finish of a route. Nothing else is red.
 
-Text on a coloured ground is always `on-primary`: nearly black in dark, nearly white in light. Use `text-faint` only for
-things nobody has to read. Colour is never the only signal: there is a word or an icon as well.
+Text on a coloured ground is always `on-primary`: nearly black in dark, nearly white in light. On `surface-raised` text
+is `text`, `text-soft`, `text-muted` or `error`: the other colours are too faint there. Use `text-faint` only for things
+nobody has to read. Colour is never the only signal: there is a word or an icon as well.
+
+The other colours of a palette, such as `--mauve`, `--teal` and `--pink`, are decoration for categories, such as topics
+or folders. The name of the category always stands beside it. A colour that already means something on a page is not for
+a category on that page, and red never is. On a dashboard, green, yellow and peach are never for categories. Don't put
+colours that look alike next to each other, such as `--peach` and `--rosewater`, or `--primary` and `--lavender`.
 
 The visitor picks a palette in the bar, and the site remembers it. There are ten, in `css/palettes.css`:
 
@@ -245,6 +251,8 @@ At most 1440 px wide, in the middle. `gap` is the only distance between tiles, a
 - The bar stays at the top while scrolling. Its middle is really in the middle of the page.
 - A page has one or more tiles. On a wide screen a main tile can have a narrower column beside it.
 - Below 1000 px everything is one column. Below 760 px the bar has icons only and `gap` becomes `gap-mobile`.
+- When the bar is short of room, its middle goes first, then the words beside icons. Check the widths just above 760 px
+  and a phone of 360 px as well.
 - Four equal things stand 2 by 2, not 3 and 1.
 - Keep the space of the scrollbar free, so that pages do not jump.
 - A date and its time stay on one line, also on a phone. Other things move down first.
@@ -291,7 +299,8 @@ Written in plain, short English, as you would tell a friend.
 All of these are in `@example.html`.
 
 - **Tile** (`block`): a title with a line below it, then the content. Every tile with a title on the same page has that
-  line, or none has. A prompt may stand above the title. A tile with data has a small title without a line, see *Data*.
+  line, or none has. A tile with data has a small title without a line, see *Data*. That title, a large number, and the
+  name of what the page is about, such as a profile or a run, do not count here. A prompt may stand above the title.
 - **Prompt**: optional. It suits a page to read; leave it out where room is short or numbers matter most, such as a
   dashboard. On a website every tile of a page has one, or none has; for an app, see *Apps*. It is `guest@bastion:~ $`
   with a command that fits what is in the tile, and that exists: `git log` for a history, `localectl set-locale` for
@@ -300,15 +309,15 @@ All of these are in `@example.html`.
   colours. It stays open after a choice, to compare. `js/palette.js` does the work.
 - **Bar**: tabs on the left, the place where you are in the middle, tools on the right. Logging out is on the far right.
 - **Version**: the first of the tools in the bar of something that has releases: the branch icon and the version, such as
-  `v1.2.0`, in `subtext0`. It links to the source code. Below 760 px only the icon stays, with "source code" as its name
-  for screen readers.
+  `v1.2.0`, in `subtext0`. It links to the source code. Without releases the word "source" stands there. Below 760 px only
+  the icon stays. Its name for screen readers has the visible text in it: "source code, v1.2.0", or "source code".
 - **Button**: normal, primary (at most one per tile) and danger. A button that destroys something stands apart, next to
   the way to save it first: "export data" beside "delete my profile".
 - **Choice**: two to four options in one strip instead of a menu, when there is room.
 - **Things**: a list of rows with an icon, a name, a small line and a button on the right, with a line between the rows.
 - **Git log**: things that happened over time, as commits on a rail, with a hash, tags and a subject.
 - **Plus list**: what is good or new, as a list with a green `+` like in a diff.
-- **Tag**: a word of 12 px in a colour, on 14% of that colour.
+- **Tag**: a word of 12 px in a colour, on 14% of that colour. It stands on a tile, not on the page itself.
 - **Help**: a small round "?" right after a title, for what you need to read once, such as what the colours of dots
   mean. It opens below the "?" on hover, on a tap and with the keyboard, and stays open while the mouse is on it.
   Without it the page still makes sense: what everybody needs, warnings and errors are never in there. At most one per
@@ -368,6 +377,7 @@ or marks the start of a route, with its finish in `error`. There is always a wor
 - Land and water have a contrast of at least 1.3 to 1 in every palette. The greys of a light palette are too close
   together for that; `text` at 20% over the other colour works in all of them.
 - A route has a contrast of at least 3 to 1 with the ground, or an edge in `surface`.
+- Two kinds of line on one map also differ in form, such as dashes, because their colours can be equally light.
 
 ### Dashboards
 
@@ -462,7 +472,8 @@ first.
 
 - Do give every screen a way back to where you came from.
 - Do make everything work with the keyboard, with a 2 px outline in `primary` around what has the focus.
-- Do keep a contrast of at least 4.5 to 1 for text, in noctalia and in noctalia-light.
+- Do keep a contrast of at least 4.5 to 1 for text, in noctalia and in noctalia-light. The other palettes
+  keep their own colours.
 - Do serve everything yourself: no fonts, scripts or trackers from others.
 - Don't put a second bar or a footer at the bottom of a website. What it would say, such as the version and the link to
   the source, belongs in the bar at the top. An app on a phone does have its bar at the bottom, see [Bar](#bar).
