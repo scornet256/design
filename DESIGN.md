@@ -211,9 +211,10 @@ is `text`, `text-soft`, `text-muted` or `error`: the other colours are too faint
 nobody has to read. Colour is never the only signal: there is a word or an icon as well.
 
 The other colours of a palette, such as `--mauve`, `--teal` and `--pink`, are decoration for categories, such as topics
-or folders. The name of the category always stands beside it. A colour that already means something on a page is not for
-a category on that page, and red never is. On a dashboard, green, yellow and peach are never for categories. Don't put
-colours that look alike next to each other, such as `--peach` and `--rosewater`, or `--primary` and `--lavender`.
+or folders. The name of the category always stands beside it. In a tile that shows statuses, green, yellow, peach and
+red are only for statuses. Another tile may use the first three for categories when it needs them, as long as it clearly
+shows things that are not a status. Red is never for a category, in any tile. Don't put colours that look alike next to
+each other, such as `--peach` and `--rosewater`, or `--primary` and `--lavender`.
 
 The visitor picks a palette in the bar, and the site remembers it. There are ten, in `css/palettes.css`:
 
