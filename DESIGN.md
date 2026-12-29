@@ -356,6 +356,11 @@ or marks the start of a route, with its finish in `error`. There is always a wor
 
 ### Maps
 
+- A map fills its whole tile. The title floats on it at the top left, with its "?" beside it, and is a data title of
+  17 px like any other. What the map needs decides its form:
+  - **Plain text** on a quiet map, with only land and water.
+  - **In a box** on a busy map, with streets and names: `surface`, a border of 1 px in `surface-hover`, and `md`.
+- A route, or another point that matters, does not start below the title.
 - Every colour comes from the palette, and changes with it. The source of the map is credited.
 - Land and water have a contrast of at least 1.3 to 1 in every palette. The greys of a light palette are too close
   together for that; `text` at 20% over the other colour works in all of them.
