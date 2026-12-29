@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: simoncor.net
-description: A tiling Linux desktop as a website. Calm and readable, dark or light, with real shell commands as decoration.
+description: A tiling Linux desktop as a website. Calm and readable, dark or light, with real shell commands as optional decoration.
 colors:
   primary: "#5e8ee6"
   secondary: "#70b4ff"
@@ -275,11 +275,12 @@ Written in plain, short English, as you would tell a friend.
 
 All of these are in `@example.html`.
 
-- **Tile** (`block`): starts with a prompt, then a title with a line below it, then the content. Every tile with a title
-  on the same page has that line, or none has. In an app the prompt goes, see *Apps*.
-- **Prompt**: `guest@bastion:~ $` with a command that fits what is in the tile, and that exists: `git log` for a
-  history, `localectl set-locale` for units, `rm -r ~` for deleting a profile. Flags are in `warning`. Screen readers
-  skip it, as the title says the same.
+- **Tile** (`block`): a title with a line below it, then the content. Every tile with a title on the same page has that
+  line, or none has. A prompt may stand above the title.
+- **Prompt**: optional. It suits a page to read; leave it out where room is short or numbers matter most, such as a
+  dashboard. On a website every tile of a page has one, or none has; for an app, see *Apps*. It is `guest@bastion:~ $`
+  with a command that fits what is in the tile, and that exists: `git log` for a history, `localectl set-locale` for
+  units, `rm -r ~` for deleting a profile. Flags are in `warning`. Screen readers skip it, as the title says the same.
 - **Palette**: a button in the bar with three dots in the colours of now, and a panel with every palette in its own
   colours. It stays open after a choice, to compare. `js/palette.js` does the work.
 - **Bar**: tabs on the left, the place where you are in the middle, tools on the right. Logging out is on the far right.
