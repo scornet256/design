@@ -299,6 +299,9 @@ All of these are in `@example.html`.
 - **Palette**: a button in the bar with three dots in the colours of now, and a panel with every palette in its own
   colours. It stays open after a choice, to compare. `js/palette.js` does the work.
 - **Bar**: tabs on the left, the place where you are in the middle, tools on the right. Logging out is on the far right.
+- **Version**: the first of the tools in the bar of something that has releases: the branch icon and the version, such as
+  `v1.2.0`, in `subtext0`. It links to the source code. Below 760 px only the icon stays, with "source code" as its name
+  for screen readers.
 - **Button**: normal, primary (at most one per tile) and danger. A button that destroys something stands apart, next to
   the way to save it first: "export data" beside "delete my profile".
 - **Choice**: two to four options in one strip instead of a menu, when there is room.
@@ -461,6 +464,8 @@ first.
 - Do make everything work with the keyboard, with a 2 px outline in `primary` around what has the focus.
 - Do keep a contrast of at least 4.5 to 1 for text, in noctalia and in noctalia-light.
 - Do serve everything yourself: no fonts, scripts or trackers from others.
+- Don't put a second bar or a footer at the bottom of a website. What it would say, such as the version and the link to
+  the source, belongs in the bar at the top. An app on a phone does have its bar at the bottom, see [Bar](#bar).
 - Don't draw the buttons of a window (red, yellow and green dots) or other fake desktop parts. The bar and tiles say enough.
 - Don't use gradients, glass, large shadows or a second accent to make something look important.
 - Don't use a command that does not exist, or that says something else than the tile.
