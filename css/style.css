@@ -211,7 +211,7 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .commit-head time { margin-left: auto; white-space: nowrap; color: var(--subtext0); }
 .hash { font-family: var(--mono); color: var(--yellow); }
 .subject { font-size: 19px; font-weight: 700; line-height: 1.35; }
-.ref { padding: 4px 8px; font-size: 12px; line-height: 1; white-space: nowrap; color: var(--ref); background: color-mix(in srgb, var(--ref) 14%, transparent); border-radius: 4px; }
+.ref { padding: 4px 8px; font-size: 13px; line-height: 1; white-space: nowrap; color: var(--ref); background: color-mix(in srgb, var(--ref) 14%, transparent); border-radius: 4px; }
 .ref-live { --ref: var(--green); }
 .ref-notice { --ref: var(--peach); }
 
@@ -228,6 +228,53 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .help-text > span { display: grid; gap: 6px; width: max-content; max-width: min(280px, 70vw); padding: 9px 13px; color: var(--subtext1); background: var(--base); border: 1px solid var(--surface1); border-radius: 6px; box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.6); }
 .key { display: flex; align-items: center; gap: 7px; }
 .key::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--c); border-radius: 50%; }
+
+/* data */
+.prompt ~ :is(.data-title, .graph-head) { margin-top: 14px; }
+.data-title { margin: 0 0 12px; font-size: 17px; line-height: 1.35; }
+.large-number { margin: 0; font-size: 58px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.large-number small { margin-left: 8px; font-size: 20px; letter-spacing: 0; color: var(--subtext0); }
+.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.numbers div { padding: 9px 12px; background: var(--crust); border-radius: 6px; }
+.numbers dt { font-size: 13px; line-height: 1.45; color: var(--subtext0); }
+.numbers dd { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.45; white-space: nowrap; }
+
+/* bars; set --v per bar, a part of the highest one. is-open: the period is not over yet */
+.big-bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+.big-bars li { display: flex; flex-direction: column; align-items: center; justify-content: end; height: 190px; font-size: 13px; color: var(--subtext0); }
+.big-bars b { color: var(--text); }
+.big-bars i { width: min(26px, 64%); height: calc(var(--v) * 138px); background: var(--primary); border-radius: 4px 4px 0 0; }
+.big-bars span { width: 100%; padding-top: 5px; text-align: center; border-top: 1px solid var(--surface1); }
+.medium-bars { display: flex; align-items: flex-end; gap: 3px; height: 60px; margin-top: 18px; border-bottom: 1px solid var(--surface1); }
+.medium-bars i { flex: 1; height: calc(var(--v) * 100%); min-height: 2px; background: var(--primary); border-radius: 4px 4px 0 0; }
+.big-bars li:hover i, .medium-bars i:hover { background: var(--secondary); }
+.big-bars .is-open i, .medium-bars .is-open { opacity: 0.45; }
+.bars-axis + .numbers { margin-top: 16px; }
+.bars-axis { display: flex; justify-content: space-between; padding-top: 5px; font-size: 13px; color: var(--subtext0); }
+.small-bar { display: block; height: 4px; background: var(--surface0); border-radius: 2px; overflow: hidden; }
+.small-bar i { display: block; width: calc(var(--v) * 100%); height: 100%; background: var(--primary); border-radius: 2px; }
+
+/* table */
+.data { width: 100%; border-collapse: collapse; }
+.data th { padding: 0 0 4px 12px; font-size: 13px; font-weight: 400; text-align: right; color: var(--subtext0); }
+.data td { height: 36px; padding: 0 0 0 12px; font: 13px var(--mono); text-align: right; border-top: 1px solid var(--surface0); }
+.data :is(th, td):first-child { padding-left: 0; text-align: left; }
+.data td:first-child { font: 500 16px var(--sans); }
+
+/* status; the word "down" always stands next to a red one */
+.dot { display: inline-block; width: 9px; height: 9px; margin-right: 10px; background: var(--green); border-radius: 50%; }
+.dot.is-none { background: none; border: 2px solid var(--overlay1); }
+.dot.is-bad { background: var(--red); }
+.ref-down { --ref: var(--red); }
+
+/* line graph */
+.graph-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.graph-head span { font-weight: 500; color: var(--subtext1); }
+.graph { display: block; width: 100%; height: auto; overflow: visible; }
+.graph text { font: 13px var(--sans); fill: var(--subtext0); }
+.graph .grid { stroke: var(--surface0); }
+.graph .band { fill: color-mix(in srgb, var(--surface0) 55%, transparent); }
+.graph .line { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 
 /* plus list */
 .plus { list-style: none; margin: 0; padding: 0; }

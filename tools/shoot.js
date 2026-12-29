@@ -52,6 +52,8 @@ const phone = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, h
   for (const [name, part] of Object.entries({
     bar: ".titlebar", buttons: ".block:nth-of-type(2)", choices: ".block:nth-of-type(3)",
     rows: ".block:nth-of-type(4)", "plus-list": ".block:nth-of-type(5)", "git-log": ".block:nth-of-type(6)",
+    numbers: ".block:nth-of-type(7)", "big-bars": ".block:nth-of-type(8)",
+    "small-bars": ".block:nth-of-type(9)", graph: ".block:nth-of-type(10)",
   })) await (await page.$(part)).screenshot({ path: `${out}parts/${name}.png` });
   await page.hover(".help button");
   await (await page.$(".block:nth-of-type(6)")).screenshot({ path: out + "parts/help.png" });

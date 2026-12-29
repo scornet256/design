@@ -48,6 +48,11 @@ typography:
     fontSize: 19px
     fontWeight: 700
     lineHeight: 1.35
+  data-title:
+    fontFamily: Maven Pro
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 1.35
   body:
     fontFamily: Maven Pro
     fontSize: 16px
@@ -147,6 +152,15 @@ components:
   hash:
     textColor: "{colors.highlight}"
     typography: "{typography.code}"
+  number-box:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.md}"
+    padding: 12px
+  small-bar:
+    backgroundColor: "{colors.surface-raised}"
+    rounded: 2px
+    height: 4px
   help:
     backgroundColor: "{colors.surface-raised}"
     textColor: "{colors.text-soft}"
@@ -190,7 +204,7 @@ page ends in a low glow of `primary` and `warning` at the bottom, like a horizon
 - **success**: it works, it is live, it is new.
 - **warning**: a notice, a demo, the flags of a command.
 - **highlight**: commit hashes and found text.
-- **error**: errors, and buttons that destroy something. Nothing else is red.
+- **error**: errors, buttons that destroy something, and the finish of a route. Nothing else is red.
 
 Text on a coloured ground is always `on-primary`: nearly black in dark, nearly white in light. Use `text-faint` only for
 things nobody has to read. Colour is never the only signal: there is a word or an icon as well.
@@ -220,9 +234,9 @@ Two typefaces, served by the site itself (`fonts/`), never from a font service.
 - **Maven Pro** for everything people read.
 - **JetBrains Mono** only for what is really from a terminal: prompts, commands, code, hashes, columns that line up.
 
-Titles are large and bold, 30 to 46 px depending on the screen. Body text is 16 px and at most 78 characters wide.
-Nothing people have to read is smaller than 13 px. Numbers that change or stand below each other use
-`font-variant-numeric: tabular-nums`.
+Titles are large and bold, 30 to 46 px depending on the screen; those of tiles with data are 17 px. Body text is 16 px
+and at most 78 characters wide. Nothing people have to read is smaller than 13 px. Numbers that change or stand below
+each other use `font-variant-numeric: tabular-nums`.
 
 ## Layout
 
@@ -250,7 +264,8 @@ or 22 px in a list, in the colour of the text or in `secondary`.
 ## Motion
 
 Short, and only as an answer to something. Colours change in 150 ms, a tile fades in within 180 ms. Nothing loops,
-except the cursor of the prompt. With `prefers-reduced-motion` nothing moves.
+except the cursor of the prompt. Live data may move, when every movement is something that really happened. With
+`prefers-reduced-motion` nothing moves.
 
 A setting is applied where it is, without loading the page again.
 
@@ -276,7 +291,7 @@ Written in plain, short English, as you would tell a friend.
 All of these are in `@example.html`.
 
 - **Tile** (`block`): a title with a line below it, then the content. Every tile with a title on the same page has that
-  line, or none has. A prompt may stand above the title.
+  line, or none has. A prompt may stand above the title. A tile with data has a small title without a line, see *Data*.
 - **Prompt**: optional. It suits a page to read; leave it out where room is short or numbers matter most, such as a
   dashboard. On a website every tile of a page has one, or none has; for an app, see *Apps*. It is `guest@bastion:~ $`
   with a command that fits what is in the tile, and that exists: `git log` for a history, `localectl set-locale` for
@@ -294,9 +309,66 @@ All of these are in `@example.html`.
 - **Help**: a small round "?" right after a title, for what you need to read once, such as what the colours of dots
   mean. It opens below the "?" on hover, on a tap and with the keyboard, and stays open while the mouse is on it.
   Without it the page still makes sense: what everybody needs, warnings and errors are never in there. At most one per
-  tile, with a few short lines and no title of its own. A legend goes here, not below a graph or on a map.
-- **Graphs**: one line per graph, stacked, with one crosshair through all of them that also moves the dot on the map.
+  tile, with a few short lines and no title of its own. A legend goes here, not below a graph.
 - **Dialog**: the question, then the buttons on the right, with the way out first.
+
+## Data
+
+Numbers, graphs, maps and dashboards. A tile with data has a title of 17 px, bold, without a line below it.
+
+### Large numbers and boxes
+
+- **Large number**: one on a page, or two equal ones that belong together, with the unit smaller in `text-muted`.
+- **Number boxes**: the label of 13 px in `text-muted` above, the value of 20 px and bold below it, on `background`.
+  Three in a row, or 2 by 2.
+
+### Bars
+
+What the tile is about decides the size. All bars are `primary` and start at zero.
+
+- **Big bars**: the bars are what the tile is about, such as the distance per week. The value stands above each bar, with
+  fewer digits when there is little room. A period without anything has no value.
+- **Medium bars**: the bars support another number on the tile, such as the requests per hour below the requests of now.
+  They are low, close together and without values; hovering shows those. Only the first and the last moment have a label.
+- **Small bars**: a bar of 4 px in a row of a table, on a track in `surface-raised`. The highest row is full.
+- A period that is not over yet is drawn at 45%, so that it does not look like a bad one.
+
+### Line graphs
+
+- One line of 2 px per graph, in `primary`. Below it at most a fill of 10%, and only where zero means something.
+- Three or four grid lines in `surface-raised` at round numbers, with labels of 13 px in `text-muted`.
+- Better is up, so the axis of a pace runs the other way. A range has a smallest size, so that noise is not a mountain.
+- No data is a gap: never a straight line, never zero. A break is a band in `surface-raised` at 55%, behind the grid.
+- Graphs of the same thing stand below each other, with one crosshair through all of them that also moves the dot on
+  the map. It works with the mouse, a finger and the arrow keys. The value of that moment replaces the average in the
+  head of the graph, so that no box covers the line.
+- In a row of a table a line of 1.8 px in `secondary` is enough, without axes.
+- On a phone a graph is at least 150 px high, and gets fewer labels instead of smaller ones.
+
+### Colours of data
+
+One series is always `primary`. A second meaning is `warning`, such as walking or refused. `success` says that it worked,
+or marks the start of a route, with its finish in `error`. There is always a word or a shape as well.
+
+- **Status dots**: filled works, hollow is not checked, and next to a red one stands "down".
+- **Legend**: behind the "?" of the title, see *Help*. Only when the colours are the point of a map, two or three entries
+  may stay on it.
+
+### Maps
+
+- Every colour comes from the palette, and changes with it. The source of the map is credited.
+- Land and water have a contrast of at least 1.3 to 1 in every palette. The greys of a light palette are too close
+  together for that; `text` at 20% over the other colour works in all of them.
+- A route has a contrast of at least 3 to 1 with the ground, or an edge in `surface`.
+
+### Dashboards
+
+A page that is watched instead of read. It fills the screen without scrolling, and below 1240 px it becomes a normal
+page. A row that does not fit whole is left out, with a link to all of them where there is such a page.
+
+### Screen readers
+
+A graph has a name with its average in it, a bar has its period and its value.
 
 ## Apps
 
