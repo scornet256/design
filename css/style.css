@@ -240,6 +240,12 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .demo-tag:is(:hover, :focus-within) button { color: var(--ref); background: color-mix(in srgb, var(--ref) 26%, transparent); }
 .key { display: flex; align-items: center; gap: 7px; }
 .key::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--c); border-radius: 50%; }
+/* the shapes of the days, in a column of 10 px */
+.key:is(.is-day, .is-slow, .is-down, .is-none)::before { width: 6px; height: 6px; margin: 0 2px; border-radius: 3px; }
+.key.is-slow::before { height: 13px; }
+.key.is-down::before { height: 20px; }
+.key.is-ring::before { box-sizing: border-box; background: none; border: 2px solid var(--c); }
+.key.is-none::before { width: 2px; height: 2px; margin: 0 4px; }
 
 /* data */
 .prompt ~ :is(.data-title, .graph-head) { margin-top: 14px; }
@@ -288,21 +294,21 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .sign { flex: none; display: grid; place-items: center; width: 58px; height: 58px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border-radius: 50%; }
 .sign svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* day bars; the colour says why, the shape what people noticed. is-on: the day whose value is shown */
+/* days, a dot for each; the colour says why, the shape what people noticed. is-on: the day whose value is shown */
 .day-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
 .day-head b { font-weight: 500; }
 .day-head .ref { margin-left: 6px; }
 .day-head output { font-size: 14px; white-space: nowrap; color: var(--subtext0); }
-.days { display: flex; gap: 2px; height: 30px; cursor: crosshair; touch-action: pan-y; }
-.days + .day-head { margin-top: 16px; }
-.days i { flex: 1; min-width: 0; border-radius: 2px; }
-.days i::before { content: ""; display: block; height: 100%; background: color-mix(in srgb, var(--green) 70%, var(--base)); border-radius: 2px; }
-.days .is-slow::before { --c: var(--peach); background: linear-gradient(var(--c) 44%, transparent 44% 56%, var(--c) 56%); }
-.days .is-planned::before { --c: var(--mauve); background: var(--c); clip-path: polygon(0 0, 50% 7px, 100% 0, 100% 100%, 0 100%); }
-.days .is-down::before { --c: var(--red); background: linear-gradient(var(--c) 27%, transparent 27% 37%, var(--c) 37% 63%, transparent 63% 73%, var(--c) 73%); }
-.days .is-planned.is-down::before { --c: var(--mauve); clip-path: none; }
-.days .is-none::before { background: none; border: 1px solid var(--overlay1); }
-.days .is-on { outline: 2px solid var(--text); outline-offset: 1px; }
+.days { display: flex; height: 26px; cursor: crosshair; touch-action: pan-y; }
+.days + .day-head { margin-top: 14px; }
+.days i { flex: 1; min-width: 0; display: grid; place-items: center; }
+.days i::before { content: ""; width: 6px; height: 6px; box-sizing: border-box; background: color-mix(in srgb, var(--green) 70%, var(--base)); border-radius: 3px; }
+.days .is-slow::before { height: 15px; background: var(--peach); }
+.days .is-planned::before { width: 8px; height: 8px; background: none; border: 2px solid var(--mauve); border-radius: 50%; }
+.days .is-down::before { width: 6px; height: 26px; background: var(--red); border: 0; border-radius: 3px; }
+.days .is-planned.is-down::before { background: var(--mauve); }
+.days .is-none::before { width: 2px; height: 2px; background: var(--overlay1); }
+.days .is-on::before { outline: 2px solid var(--text); outline-offset: 1px; }
 .days:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 6px; }
 
 /* line graph */

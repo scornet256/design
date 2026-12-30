@@ -352,25 +352,26 @@ What the tile is about decides the size. All bars are `primary` and start at zer
 - **Small bars**: a bar of 4 px in a row of a table, on a track in `surface-raised`. The highest row is full.
 - A period that is not over yet is drawn at 45%, so that it does not look like a bad one.
 
-### Day bars
+### Days
 
-One bar per day, such as 90 days of a service, side by side at 30 px high. The colour says why, the shape says what
-people noticed:
+One dot per day, such as 90 days of a service, in a row of 26 px high. A good day is small and quiet, so that a day with
+something stands out, and the days can be counted. The colour says why, the shape says what people noticed:
 
 | Day | Colour | Shape |
 | --- | --- | --- |
-| available | `success` at 70% | whole |
-| slow | `warning` | cut in two |
-| down | `error` | cut in three |
-| planned, available | `--mauve` | whole, with a notch at the top |
-| planned, down | `--mauve` | cut in three |
-| not checked | none | hollow, with a border in `text-faint` |
+| available | `success` at 70% | dot of 6 px |
+| slow | `warning` | pill of 15 px high |
+| down | `error` | pill of 26 px high |
+| planned, available | `--mauve` | ring of 8 px |
+| planned, down | `--mauve` | pill of 26 px high |
+| not checked | `text-faint` | speck of 2 px |
 
 - The worst of a day wins, in this order: down, slow, planned and down, planned.
 - The value of a day replaces the total beside the name, on hover, on a tap and with the arrow keys: "11 December · down
-  22 min". No box covers the bars.
-- On a phone there are fewer days instead of thinner bars: 30. The total is about the days that are shown.
-- What the shapes mean stands behind the "?" of the title. Below the last row are only the first and the last day.
+  22 min". No box covers the dots, and
+  the day itself gets a ring in `text`.
+- On a phone there are fewer days instead of smaller dots: 30. The total is about the days that are shown.
+- The "?" of the title shows the same shapes with their words. Below the last row are only the first and the last day.
 
 ### Status
 
