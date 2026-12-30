@@ -323,6 +323,9 @@ All of these are in `@example.html`.
   mean. It opens below the "?" on hover, on a tap and with the keyboard, and stays open while the mouse is on it.
   Without it the page still makes sense: what everybody needs, warnings and errors are never in there. At most one per
   tile, with a few short lines and no title of its own. A legend goes here, not below a graph.
+- **Demo**: when what a page shows is made up, the tag "demo" in `warning` stands in the bar, right after the tabs, on
+  every page and at every width. Never a banner. The tag is a button that opens a text like *Help* does: that it is made
+  up, what happens to what you change, and how to get to the real thing, if there is one. With real data there is no tag.
 - **Dialog**: the question, then the buttons on the right, with the way out first.
 
 ## Data

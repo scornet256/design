@@ -229,6 +229,11 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .help-text { position: absolute; z-index: 5; top: 100%; left: -8px; padding-top: 6px; visibility: hidden; }
 .help:is(:hover, :focus-within) .help-text { visibility: visible; }
 .help-text > span { display: grid; gap: 6px; width: max-content; max-width: min(280px, 70vw); padding: 9px 13px; color: var(--subtext1); background: var(--base); border: 1px solid var(--surface1); border-radius: 6px; box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.6); }
+/* the tag in the bar when everything is made up: a .help with a .ref as its button */
+.demo-tag { align-self: center; margin-left: 8px; }
+.demo-tag button { width: auto; height: auto; padding: 4px 8px; font: 12px/1 var(--sans); color: var(--ref); background: color-mix(in srgb, var(--ref) 14%, transparent); border-radius: 4px; }
+.demo-tag button:focus-visible { border-radius: 4px; }
+.demo-tag:is(:hover, :focus-within) button { color: var(--ref); background: color-mix(in srgb, var(--ref) 26%, transparent); }
 .key { display: flex; align-items: center; gap: 7px; }
 .key::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--c); border-radius: 50%; }
 
@@ -303,8 +308,12 @@ code { font-family: var(--mono); font-size: 0.92em; }
   .choices { grid-template-columns: 1fr; }
   .titlebar { grid-template-columns: 1fr auto; }
   .titlebar > .prompt, .palette-name, .source span { display: none; }
+  /* the text hangs below the bar itself, so that it fits on a phone */
+  .demo-tag { position: static; margin-left: 4px; }
+  .demo-tag .help-text { top: 50%; left: 6px; padding-top: 30px; }
   .palette-option { height: 44px; }
 }
+@media (max-width: 385px) { .tab { padding: 0 8px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
