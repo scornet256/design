@@ -210,11 +210,12 @@ Text on a coloured ground is always `on-primary`: nearly black in dark, nearly w
 is `text`, `text-soft`, `text-muted` or `error`: the other colours are too faint there. Use `text-faint` only for things
 nobody has to read. Colour is never the only signal: there is a word or an icon as well.
 
-The other colours of a palette, such as `--mauve`, `--teal` and `--pink`, are decoration for categories, such as topics
-or folders. The name of the category always stands beside it. In a tile that shows statuses, green, yellow, peach and
-red are only for statuses. Another tile may use the first three for categories when it needs them, as long as it clearly
-shows things that are not a status. Red is never for a category, in any tile. Don't put colours that look alike next to
-each other, such as `--peach` and `--rosewater`, or `--primary` and `--lavender`.
+The other colours of a palette, such as `--mauve`, `--teal` and `--pink`, are decoration for categories, such as
+topics or folders. The name of the category always stands beside it. In a tile that shows statuses, green, yellow,
+peach and red are only for statuses, and there `--mauve` is planned work, see *Status*. Another tile may use the first
+three for categories when it needs them, as long as it clearly shows things that are not a status. Red is never for a
+category, in any tile. Don't put colours that look alike next to each other, such as `--peach` and `--rosewater`, or
+`--primary` and `--lavender`.
 
 The visitor picks a palette in the bar, and the site remembers it. There are ten, in `css/palettes.css`:
 
@@ -249,7 +250,9 @@ that change or stand below each other use `font-variant-numeric: tabular-nums`.
 
 At most 1440 px wide, in the middle. `gap` is the only distance between tiles, and between the tiles and the edge.
 
-- The bar stays at the top while scrolling. Its middle is really in the middle of the page.
+- The bar stays at the top while scrolling, and the page fades out behind it. Its middle is really in the middle of the
+  page.
+- A refresh leaves the page where it was: `overflow-anchor: none`, as the tiles move a little when they come in.
 - A page has one or more tiles. On a wide screen a main tile can have a narrower column beside it.
 - Below 1000 px everything is one column. Below 760 px the bar has icons only and `gap` becomes `gap-mobile`.
 - When the bar is short of room, its middle goes first, then the words beside icons. Check the widths just above 760 px
@@ -349,6 +352,33 @@ What the tile is about decides the size. All bars are `primary` and start at zer
 - **Small bars**: a bar of 4 px in a row of a table, on a track in `surface-raised`. The highest row is full.
 - A period that is not over yet is drawn at 45%, so that it does not look like a bad one.
 
+### Day bars
+
+One bar per day, such as 90 days of a service, side by side at 30 px high. The colour says why, the shape says what
+people noticed:
+
+| Day | Colour | Shape |
+| --- | --- | --- |
+| available | `success` at 70% | whole |
+| slow | `warning` | cut in two |
+| down | `error` | cut in three |
+| planned, available | `--mauve` | whole, with a notch at the top |
+| planned, down | `--mauve` | cut in three |
+| not checked | none | hollow, with a border in `text-faint` |
+
+- The worst of a day wins, in this order: down, slow, planned and down, planned.
+- The value of a day replaces the total beside the name, on hover, on a tap and with the arrow keys: "11 December · down
+  22 min". No box covers the bars.
+- On a phone there are fewer days instead of thinner bars: 30. The total is about the days that are shown.
+- What the shapes mean stands behind the "?" of the title. Below the last row are only the first and the last day.
+
+### Status
+
+- The words are "available", "slow", "down", "planned" and "not checked", the same everywhere. A tag stands beside the
+  name of everything that is not available; planned work that is down has two, "planned" and "down", both in `--mauve`.
+- The state of now is a large title with its icon in a circle of 14% of the colour: a check, an exclamation mark, a
+  cross, or a wrench for planned work.
+
 ### Line graphs
 
 - One line of 2 px per graph, in `primary`. Below it at most a fill of 10%, and only where zero means something.
@@ -366,7 +396,7 @@ What the tile is about decides the size. All bars are `primary` and start at zer
 One series is always `primary`. A second meaning is `warning`, such as walking or refused. `success` says that it worked,
 or marks the start of a route, with its finish in `error`. There is always a word or a shape as well.
 
-- **Status dots**: filled works, hollow is not checked, and next to a red one stands "down".
+- **Status dots**: filled is available, hollow is not checked, and next to a red one stands "down".
 - **Legend**: behind the "?" of the title, see *Help*. Only when the colours are the point of a map, two or three entries
   may stay on it.
 

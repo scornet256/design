@@ -30,11 +30,15 @@ code { font-family: var(--mono); font-size: 0.92em; }
 :is(a, button, input):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
 
 /* page */
-.desk { display: flex; flex-direction: column; gap: var(--gap); max-width: 1440px; min-height: 100vh; margin: 0 auto; padding: var(--gap); }
+/* scroll anchoring would take the tile-in animation for moving content, and move the page at every reload */
+.desk { overflow-anchor: none; display: flex; flex-direction: column; gap: var(--gap); max-width: 1440px; min-height: 100vh; margin: 0 auto; padding: var(--gap); }
 .tiles { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--gap); }
 
 /* bar */
 .titlebar { position: sticky; top: var(--gap); z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; height: 52px; padding: 0 8px; font-size: 14px; background: var(--base); border-radius: var(--radius); box-shadow: 2px 2px 8px rgb(0 0 0 / 0.4); }
+/* the page fades out below the bar and stays hidden behind and above it; the bar has its own ground on top of that */
+.titlebar::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--gap)); background: linear-gradient(to top, transparent, var(--crust) calc(var(--gap) * 0.65)); pointer-events: none; }
+.titlebar::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--base); border-radius: var(--radius); }
 .tabs, .bar-end { display: flex; gap: 4px; }
 .bar-end { justify-content: end; }
 .tab { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; font-weight: 500; color: var(--subtext1); border-radius: var(--radius); transition: background-color 0.15s, color 0.15s; }
@@ -273,7 +277,33 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .dot { display: inline-block; width: 9px; height: 9px; margin-right: 10px; background: var(--green); border-radius: 50%; }
 .dot.is-none { background: none; border: 2px solid var(--overlay1); }
 .dot.is-bad { background: var(--red); }
+.dot.is-slow { background: var(--peach); }
+.dot.is-planned { background: var(--mauve); }
 .ref-down { --ref: var(--red); }
+.ref-planned { --ref: var(--mauve); }
+
+/* the state of now; set --c */
+.now { display: flex; align-items: center; gap: 18px; }
+.now :is(h1, h2) { margin: 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -0.02em; }
+.sign { flex: none; display: grid; place-items: center; width: 58px; height: 58px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border-radius: 50%; }
+.sign svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* day bars; the colour says why, the shape what people noticed. is-on: the day whose value is shown */
+.day-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
+.day-head b { font-weight: 500; }
+.day-head .ref { margin-left: 6px; }
+.day-head output { font-size: 14px; white-space: nowrap; color: var(--subtext0); }
+.days { display: flex; gap: 2px; height: 30px; cursor: crosshair; touch-action: pan-y; }
+.days + .day-head { margin-top: 16px; }
+.days i { flex: 1; min-width: 0; border-radius: 2px; }
+.days i::before { content: ""; display: block; height: 100%; background: color-mix(in srgb, var(--green) 70%, var(--base)); border-radius: 2px; }
+.days .is-slow::before { --c: var(--peach); background: linear-gradient(var(--c) 44%, transparent 44% 56%, var(--c) 56%); }
+.days .is-planned::before { --c: var(--mauve); background: var(--c); clip-path: polygon(0 0, 50% 7px, 100% 0, 100% 100%, 0 100%); }
+.days .is-down::before { --c: var(--red); background: linear-gradient(var(--c) 27%, transparent 27% 37%, var(--c) 37% 63%, transparent 63% 73%, var(--c) 73%); }
+.days .is-planned.is-down::before { --c: var(--mauve); clip-path: none; }
+.days .is-none::before { background: none; border: 1px solid var(--overlay1); }
+.days .is-on { outline: 2px solid var(--text); outline-offset: 1px; }
+.days:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 6px; }
 
 /* line graph */
 .graph-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
@@ -307,6 +337,10 @@ code { font-family: var(--mono); font-size: 0.92em; }
   .block { padding: 16px 16px 20px; }
   .choices { grid-template-columns: 1fr; }
   .titlebar { grid-template-columns: 1fr auto; }
+  .now { gap: 14px; }
+  .sign { width: 46px; height: 46px; }
+  .sign svg { width: 26px; height: 26px; }
+  .days i:nth-last-child(n + 31) { display: none; }
   .titlebar > .prompt, .palette-name, .source span { display: none; }
   /* the text hangs below the bar itself, so that it fits on a phone */
   .demo-tag { position: static; margin-left: 4px; }
